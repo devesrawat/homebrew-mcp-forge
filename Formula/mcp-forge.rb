@@ -2,7 +2,7 @@
 # It is updated on every tagged release of MCPForge.
 # https://opensource.axo.dev/cargo-dist/
 
-class Forge < Formula
+class McpForge < Formula
   desc "Local proxy and governance tool for MCP servers"
   homepage "https://github.com/devesrawat/MCPForge"
   version "0.1.0"
