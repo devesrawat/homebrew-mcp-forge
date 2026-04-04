@@ -1,51 +1,15 @@
-# This formula is maintained automatically by cargo-dist.
-# It is updated on every tagged release of MCPForge.
-# https://opensource.axo.dev/cargo-dist/
-
 class McpForge < Formula
   desc "Local proxy and governance tool for MCP servers"
   homepage "https://github.com/devesrawat/MCPForge"
-  version "0.1.0"
+  url "https://github.com/devesrawat/MCPForge/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "7b4ac949dd47729b210e827c6c5b5bd20e8f8dc05f80d870261bcf9a7aaca3a4"
+  version "0.1.1"
   license "MIT"
 
-  on_macos do
-    on_arm do
-      url "https://github.com/devesrawat/MCPForge/releases/download/v0.1.0/forge-aarch64-apple-darwin.tar.gz"
-      sha256 "PLACEHOLDER_AARCH64_DARWIN"
+  depends_on "rust" => :build
 
-      def install
-        bin.install "forge"
-      end
-    end
-
-    on_intel do
-      url "https://github.com/devesrawat/MCPForge/releases/download/v0.1.0/forge-x86_64-apple-darwin.tar.gz"
-      sha256 "PLACEHOLDER_X86_64_DARWIN"
-
-      def install
-        bin.install "forge"
-      end
-    end
-  end
-
-  on_linux do
-    on_arm do
-      url "https://github.com/devesrawat/MCPForge/releases/download/v0.1.0/forge-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "PLACEHOLDER_AARCH64_LINUX"
-
-      def install
-        bin.install "forge"
-      end
-    end
-
-    on_intel do
-      url "https://github.com/devesrawat/MCPForge/releases/download/v0.1.0/forge-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "PLACEHOLDER_X86_64_LINUX"
-
-      def install
-        bin.install "forge"
-      end
-    end
+  def install
+    system "cargo", "install", *std_cargo_args(path: "crates/forge-cli")
   end
 
   test do
